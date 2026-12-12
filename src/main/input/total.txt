@@ -1,0 +1,8 @@
+role=[villager:3,seer:1,medium:1,bodyguard:1,werewolf:2,fanatic:1];
+player=[0:0,1:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8];
+victim=[{3},{4},{}];
+expelled=[2,8,0];
+seerCO=[0,{6:false,3:false,7:false},1];
+seerCO=[1,{7:false,8:true,6:false,-},1];
+mediumCO=[4,{false},1];
+bodyguardCO=[5,{4,-},2];
