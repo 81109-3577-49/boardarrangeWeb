@@ -388,7 +388,7 @@ void setCast(String sear) {
 	if(!nump.equals("")) {
 		int n = Integer.parseInt(nump);
 		String pt = sear.replaceAll("[0-9]", "");
-		pt = pt.replaceAll("ｂ", "b").replaceAll("ｄ", "d").pt.replaceAll("ｃ", "c");
+		pt = pt.replaceAll("ｂ", "b").replaceAll("ｄ", "d").replaceAll("ｃ", "c");
 		if(pt.equals("a") || pt.equals("b") || pt.equals("c") || pt.equals("d")) {
 			ptcast(n, pt);
 		}
