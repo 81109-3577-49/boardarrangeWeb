@@ -218,7 +218,7 @@ this.request = request;
 /** ボタンの種類判定 */
 commandName = request.getParameter("button");
 
-System.out.println(commandName);
+//System.out.println(commandName);
 
 //boolean readIsNight = isNight;
 if(command("読み込み")) {
@@ -261,7 +261,7 @@ if(command("配役検索")) {
             }
         }
         sear = sb.toString();
-        System.out.println(sear);
+        //System.out.println(sear);
         setCast(sear);
 	}
 }
@@ -475,6 +475,13 @@ void ptcast(int n, String pt) {
 	}
 	else if(n >= 4 && n <= 15 && pt.equals("b")) {
 		roleNum = B[n];
+		selfAttack = false;
+		noAttack = false;
+		lack = true;
+		reset();
+	}
+	else if(((n >= 4 && n <= 9) || n == 12) && pt.equals("c")) {
+		roleNum = C[n];
 		selfAttack = false;
 		noAttack = false;
 		lack = true;
@@ -1499,7 +1506,7 @@ public String getInput() {
 			break;
 		}
 		else {
-			System.out.println(dayexp.size() + " err : " + d + "-" + maxDay);
+			//System.out.println(dayexp.size() + " err : " + d + "-" + maxDay);
 		}
 	}
 	str += "];\n";
@@ -1678,7 +1685,7 @@ public String getInput() {
 			}
 		}
 	}
-	System.out.println(str);
+	//System.out.println(str);
 	return str;
 }
 %>
@@ -1699,7 +1706,7 @@ void readInput(boolean ch) {
 	
 	for(String line : lines) {
 		try {
-			System.out.println(line);
+			//System.out.println(line);
 			String label = line.split("=")[0];
 			String detail = line.split("=")[1];
 			detail = detail.substring(0, detail.length()-2);
@@ -1736,7 +1743,7 @@ void readInput(boolean ch) {
 					int id = Integer.parseInt(plInfo.split(":")[1]);
 					players[id] = name;
 				}
-				for(int r = 0; r < 21; r++) { System.out.print(r + ":" + players[r] + ", "); } System.out.println();
+				//for(int r = 0; r < 21; r++) { System.out.print(r + ":" + players[r] + ", "); } System.out.println();
 			}
 			else if(label.equals("lackPlayer")) {
 				int lackpl = Integer.parseInt(detail);
@@ -1816,7 +1823,7 @@ void readInput(boolean ch) {
 				String copl = detail.substring(1, detail.length()-1).split("\\{")[0];
 				copl = copl.substring(0,copl.length()-1);
 				String res = detail.substring(1, detail.length()-1).split("\\{")[1].split("\\}")[0];
-				System.out.println(res);
+				//System.out.println(res);
 				String coday = detail.substring(1, detail.length()-1).split("\\{")[1].split("\\}")[1].substring(1);
 				COs[Integer.parseInt(copl)] = "占い師";
 				COdays[Integer.parseInt(copl)] = Integer.parseInt(coday);
@@ -1843,7 +1850,7 @@ void readInput(boolean ch) {
 				String copl = detail.substring(1, detail.length()-1).split("\\{")[0];
 				copl = copl.substring(0,copl.length()-1);
 				String res = detail.substring(1, detail.length()-1).split("\\{")[1].split("\\}")[0];
-				System.out.println(res);
+				//System.out.println(res);
 				String coday = detail.substring(1, detail.length()-1).split("\\{")[1].split("\\}")[1].substring(1);
 				COs[Integer.parseInt(copl)] = "霊能者";
 				COdays[Integer.parseInt(copl)] = Integer.parseInt(coday);
@@ -1867,7 +1874,7 @@ void readInput(boolean ch) {
 				String copl = detail.substring(1, detail.length()-1).split("\\{")[0];
 				copl = copl.substring(0,copl.length()-1);
 				String res = detail.substring(1, detail.length()-1).split("\\{")[1].split("\\}")[0];
-				System.out.println(res);
+				//System.out.println(res);
 				String coday = detail.substring(1, detail.length()-1).split("\\{")[1].split("\\}")[1].substring(1);
 				COs[Integer.parseInt(copl)] = "狩人";
 				COdays[Integer.parseInt(copl)] = Integer.parseInt(coday);
@@ -1904,13 +1911,13 @@ void readInput(boolean ch) {
 			
 		} catch(Exception e) {
 			hasError = true;
-			System.out.println("======" + e);
+			//System.out.println("======" + e);
 			//e.printStackTrace();
 		}
 		
 	}
 	isNight = vicDay == expDay;
-	System.out.println(vicDay + ", " + expDay);
+	//System.out.println(vicDay + ", " + expDay);
 	
 	
 	for(String line : lines) {
@@ -1918,7 +1925,7 @@ void readInput(boolean ch) {
 			String label = line.split("=")[0];
 			String detail = line.split("=")[1];
 			detail = detail.substring(0, detail.length()-2);
-			System.out.println(label + " : " + detail);
+			//System.out.println(label + " : " + detail);
 			if(label.equals("poisonedDay")) {
 				for(int i = 0; i < castNum; i++) {
 					if(states[i].equals("毒殺")) {
@@ -1961,7 +1968,7 @@ void readInput(boolean ch) {
 					}
 				}
 				//*/
-				System.out.println("* self = " + players[id] + ":" + selfRole);
+				//System.out.println("* self = " + players[id] + ":" + selfRole);
 			}
 		  } catch(Exception e) {
 			e.printStackTrace();
@@ -2090,8 +2097,7 @@ void executeArrangement() {
 		}
 		String[][] data = refactData(solveData(input, notOver));
 		if(lastResult.isBankruptcy) {
-			arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>"
-								 + selfRole + ":" + players[selfId] + add + "視点は存在しない</span><br>" + filterContent;
+			//arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>"+ selfRole + ":" + players[selfId] + add + "視点は存在しない</span><br>" + filterContent;
 			
 		}
 		else {
@@ -2130,8 +2136,7 @@ void executeArrangement() {
 					input = getInput() + pretend + "=" + selfId + ";\n";
 					data = refactData(solveData(input, notOver));
 					if(lastResult.isBankruptcy) {
-						arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>"
-											+ "主張役職 → " + pretendstr + ":" + players[selfId] + "視点は存在しない</span>" + filterContent + "<br>";
+						//arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>" + "主張役職 → " + pretendstr + ":" + players[selfId] + "視点は存在しない</span>" + filterContent + "<br>";
 					}
 					else {
 						pretendstr = "<span style='color: " + roleColor[roleStrToId(pretendstr)] + "; font-weight: 588;'>" + pretendstr + "</span>";
@@ -2146,8 +2151,7 @@ void executeArrangement() {
 				input = getInput() + pretend + "=" + selfId + ";\n";
 				data = refactData(solveData(input, notOver));
 				if(lastResult.isBankruptcy) {
-					arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>"
-										+ "主張役職 → " + pretendstr + ":" + players[selfId] + "視点は存在しない</span>" + filterContent + "<br>";
+					//arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>" + "主張役職 → " + pretendstr + ":" + players[selfId] + "視点は存在しない</span>" + filterContent + "<br>";
 				}
 				else {
 					pretendstr = "<span style='color: " + roleColor[roleStrToId(pretendstr)] + "; font-weight: 588;'>" + pretendstr + "</span>";
@@ -2182,8 +2186,7 @@ void executeArrangement() {
 			input = getInput() + pretend + "=" + selfId + ";\n";
 			String[][] data = refactData(solveData(input, notOver));
 			if(lastResult.isBankruptcy) {
-				arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>"
-									+ "主張役職 → " + pretendstr + ":" + players[selfId] + "視点は存在しない</span>" + filterContent + "<br>";
+				//arrangeTotalHtml += "<br><span style='color: red; font-weight: bold; font-size:19px;'>" + "主張役職 → " + pretendstr + ":" + players[selfId] + "視点は存在しない</span>" + filterContent + "<br>";
 			}
 			else {
 				pretendstr = "<span style='color: " + roleColor[roleStrToId(pretendstr)] + "; font-weight: 588;'>" + pretendstr + "</span>";
