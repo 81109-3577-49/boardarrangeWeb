@@ -388,11 +388,11 @@ void setCast(String sear) {
 	if(!nump.equals("")) {
 		int n = Integer.parseInt(nump);
 		String pt = sear.replaceAll("[0-9]", "");
-		pt = pt.replaceAll("ｂ", "b").replaceAll("ｄ", "d");
-		if(pt.equals("a") || pt.equals("b") || pt.equals("d")) {
+		pt = pt.replaceAll("ｂ", "b").replaceAll("ｄ", "d").pt.replaceAll("ｃ", "c");
+		if(pt.equals("a") || pt.equals("b") || pt.equals("c") || pt.equals("d")) {
 			ptcast(n, pt);
 		}
-		if(pt.equals("a猫") || pt.equals("b猫") || pt.equals("d猫")
+		if(pt.equals("a猫") || pt.equals("b猫") || pt.equals("d猫") || pt.equals("a埋毒") || pt.equals("b埋毒") || pt.equals("d埋毒") || pt.equals("a埋") || pt.equals("b埋") || pt.equals("d埋")
 			|| pt.equals("aねこ") || pt.equals("bねこ") || pt.equals("dねこ")
 			|| pt.equals("aneko") || pt.equals("bneko") || pt.equals("dneko")) {
 			pt = pt.substring(0,1);
@@ -435,6 +435,17 @@ void ptcast(int n, String pt) {
 			{4,1,1,1,0,2,1,0,2,1}, //* 13
 			{5,1,1,1,0,2,1,0,2,1}, //* 14
 			{6,1,1,1,0,2,1,0,2,1}, //* 15
+			};
+	int[][] C = { {}, {}, {}, {},
+			{1,1,1,0,0,0,0,0,1,0}, //* 4
+			{1,1,0,1,0,0,0,0,1,1}, //* 5
+			{0,1,0,1,0,0,0,0,1,3}, //* 6
+			{2,1,1,1,0,0,0,0,1,1}, //* 7
+			{1,1,1,0,0,2,0,0,2,1}, //* 8
+			{3,1,1,1,0,0,1,0,1,1}, //* 9
+			{}, //* 10
+			{}, //* 11
+			{3,1,1,1,0,2,1,0,2,1}, //* 12
 			};
 	int[][] D = { {}, {}, {}, {},
 			{2,1,0,0,0,0,0,0,1,0}, //* 4
