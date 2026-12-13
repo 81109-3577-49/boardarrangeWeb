@@ -3830,6 +3830,19 @@ for(int r = 0; r < 10; r++) {
 	show(saved === 'result' && hasResult ? 'result' : 'input');
 })();
 </script>
+<script>
+(function() {
+	var ms = 13 * 60 * 1000;
+	function ping() {
+		if (document.hidden) return;
+		fetch('ping.jsp', { cache: 'no-store' }).catch(function() {});
+	}
+	setInterval(ping, ms);
+	document.addEventListener('visibilitychange', function() {
+		if (!document.hidden) ping();
+	});
+})();
+</script>
 <%
 saveState(st);
 session.setAttribute("board", st);
