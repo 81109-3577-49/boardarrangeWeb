@@ -3088,7 +3088,7 @@ String errors() {
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>配役設定</title>
+<title>人狼盤面整理ボード</title>
 <style>
   body {
     font-family: sans-serif;
