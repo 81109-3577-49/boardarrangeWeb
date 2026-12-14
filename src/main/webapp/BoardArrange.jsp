@@ -3105,12 +3105,14 @@ String errors() {
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<meta name="viewport" content="width=1127, initial-scale=1">
 <meta charset="UTF-8">
 <title>配役設定</title>
 <style>
   body {
     font-family: sans-serif;
     font-size: 14px;
+    min-width: 1127px;
   }
   table {
     border-collapse: collapse;
@@ -3277,6 +3279,10 @@ body { margin: 6px 10px; }
 .opt-text.to::before { content: "乗っ取り"; }
 .opt-text.to::after { content: " 考慮する"; font-size: 11px; }
 .opt-chk:checked + .opt-text.to::after { content: " 考慮しない"; }
+table { max-width: none; }
+td, th { white-space: nowrap; }
+#pane-input, #pane-result { overflow-x: auto; }
+select, input { font-size: 14px; }
 </style>
 </head>
 <body>
