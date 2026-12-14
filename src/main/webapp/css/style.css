@@ -1,0 +1,179 @@
+@charset "UTF-8";
+
+ body {
+    font-family: sans-serif;
+    font-size: 14px;
+    min-width: 1127px;
+    margin: 6px 10px;
+ }
+ table {
+    border-collapse: collapse;
+    display: inline-block;
+    vertical-align: middle;
+    max-width: none;
+ }
+ th, td {
+    border: 1px solid #000;
+    padding: 0px;
+    text-align: center;
+    white-space: nowrap;
+ }
+ .green { color: #00bb11; }
+ .red { color: #ff1111; }
+ .blue { color: #2222ff; }
+ input[type="number"] {
+    width: 40px;
+    text-align: right;
+ }
+ input { 
+ 	font-size: 14px; 
+ }
+ .controls {
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: top;
+ }
+ .bottom-options {
+    margin-top: 5px;
+ }
+ #summary {
+    margin-bottom: 5px;
+ }
+ #error {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 5px;
+ }
+ .container {
+    display: flex;
+ }
+ .left-table {
+    margin-right: 20px;
+ }
+ .right-tables {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+ }
+ .right-table {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+ }
+  	/* Chrome, Safari, Edge */
+select {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	text-align: center;
+	box-sizing: border-box;
+	line-height: normal;
+	vertical-align: middle;
+	margin: 0;
+	font-size: 14px;
+}
+
+	/* Firefox（背景画像の矢印も非表示に） */
+select::-ms-expand {
+    display: none;
+}
+	
+input.num-input {
+    /* 共通デザイン */
+    padding: 3px;
+    width: 100px;
+    text-align: center; /* 入力値を中央に */
+	line-height: normal;
+	vertical-align: middle;
+    /* スピンボタンを非表示にする */
+ }
+
+  	/* Chrome, Safari, Edge */
+ input.num-input::-webkit-inner-spin-button,
+ input.num-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+ }
+
+  	/* Firefox */
+ input.num-input {
+   -moz-appearance: textfield;
+ }
+  	
+ .rel {
+   font-size: 19px;
+   padding: -1px;
+ }
+
+	/* not-candidate付きだけ標準チェックを非表示 */
+ input[type="checkbox"].not-candidate {
+   display: none;
+ }
+
+    /* not-candidate 用のカスタム枠（標準チェックに近い大きさ） */
+ input[type="checkbox"].not-candidate + label {
+   display: inline-block;
+   width: 1em;     /* フォントサイズに依存するので環境に合わせやすい */
+   height: 19.9px;
+   text-align: center;
+   line-height: 1em;
+   font-size: 1em;
+   cursor: pointer;
+   user-select: none;
+   vertical-align: middle; /* 標準チェックと高さを揃える */
+   /* border: 1px solid black; */
+   border: 0px solid #000066;
+   padding: 0px 0px 0px 0px;
+ }
+
+    /* チェックされたとき「×」表示 */
+ input[type="checkbox"].not-candidate:checked + label::after {
+   content: "×";
+   font-size: 0.9em; /* 少し小さめにして枠に収める */
+   line-height: 1em;
+ }
+.tab-bar { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 6px 0; }
+.tab-btn { font-size: 13px; padding: 4px 12px; border: 1px solid #000066; background: #f4f4f8; cursor: pointer; }
+.tab-btn span { font-size: inherit !important; }
+.tab-btn.active { background: #ffffff; border-bottom: 3px solid #000066; font-weight: bold; }
+.main-tabs { margin-top: 14px; }
+.tab-btn.main { font-size: 15px; padding: 6px 26px; }
+.tab-nav { display: flex; align-items: stretch; margin: 10px 0 6px 0; }
+.nav-left { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding-right: 12px; margin-right: 12px; border-right: 2px solid #000066; }
+.nav-left .tab-btn { text-align: left; white-space: nowrap; }
+.nav-right .view-select { margin: 3px 0; }
+#error { margin: 0; }
+#summary { margin: 2px 0 4px 0; }
+.main-tabs { margin: 4px 0; }
+.tab-btn.main { font-size: 14px; padding: 3px 22px; }
+.controls { margin-left: 8px; }
+.controls > div { margin-bottom: 4px; }
+.controls > br, .bottom-options > br { display: none; }
+.bottom-options { margin: 4px 0 0 0; }
+.self-row { margin: 4px 0 6px 0; font-size: 13px; font-weight: bold; }
+.view-select { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 3px 0; }
+.view-head { display: inline-block; width: 6.5em; font-size: 14px; white-space: nowrap; }
+.view-btn.active { background: #e6e9ff; border-bottom: 3px solid #000066; font-weight: bold; }
+.view-btn.off, .view-btn.off:disabled { color: #999999; text-decoration: line-through; cursor: default; background: var(--rl, #f0f0f0); }
+.arr-title { display: block; height: 24px; line-height: 24px; font-size: 16px; }
+.opt-chk { display: none; }
+.opt-btn { display: inline-block; margin: 0 4px 0 0; cursor: pointer; user-select: none; }
+.opt-text { display: inline-block; font-size: 13px; padding: 3px 10px; color: #666666;
+  border: 1px solid #000066; border-bottom: 3px solid #bbbbcc; background: #f4f4f8; }
+.opt-btn:hover .opt-text { background: #eaeaf6; }
+.opt-chk:checked + .opt-text { color: #000000; background: #e6e9ff; border-bottom-color: #000066; }
+.opt-text.ao::after { content: " なし"; font-size: 11px; }
+.opt-chk:checked + .opt-text.ao::after { content: " あり"; }
+.opt-group { margin: 0 6px 0 10px; font-size: 13px; }
+.view-btn.colored { background: var(--rl); border-color: var(--rc); }
+.view-btn.colored:hover { background: var(--rb); }
+.view-btn.colored.active { background: var(--rb); border-bottom: 3px solid var(--rc); }
+.view-btn.off, .view-btn.off:disabled { border-color: #cccccc; }
+.view-btn.hid { border-color: var(--rc); }
+.view-btn.hid.active { border-bottom: 3px solid var(--rc); }
+.opt-text.ic::after { content: "決着済みを含む"; }
+.opt-chk:checked + .opt-text.ic::after { content: "続行中"; }
+.opt-text.to::before { content: "乗っ取り"; }
+.opt-text.to::after { content: " 考慮する"; font-size: 11px; }
+.opt-chk:checked + .opt-text.to::after { content: " 考慮しない"; }
+#pane-input, #pane-result { overflow-x: auto; }
