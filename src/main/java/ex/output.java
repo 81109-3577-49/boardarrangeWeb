@@ -257,6 +257,36 @@ final public class output {
 		if(table1.getBodyguardCOList().size() > 0) {
 			data = fil1.combineData(data, bodyguardData, "狩人");
 		}
+		if(table1.getSeerCOList().size() > 0) {
+			seerData = fil1.seerCOPositioning(data);
+		}
+		if(table1.getMediumCOList().size() > 0) {
+			mediumData = fil1.mediumCOPositioning(data);
+		}
+		if(table1.getBodyguardCOList().size() > 0) {
+			bodyguardData = fil1.bodyguardCOPositioning(data);
+		}
+		
+		if(table1.getMediumCOList().size() > 0 && table1.getSeerCOList().size() > 0) {
+			fil1.crossSeerMedium(seerData, mediumData);
+		}
+		if(table1.getBodyguardCOList().size() > 0 && table1.getSeerCOList().size() > 0) {
+			fil1.crossSeerBodyguard(seerData, bodyguardData);
+		}
+		if(table1.getMediumCOList().size() > 0 && table1.getBodyguardCOList().size() > 0) {
+			fil1.crossMediumBodyguard(mediumData, bodyguardData);
+		}
+		
+		if(table1.getSeerCOList().size() > 0) {
+			data = fil1.combineData(data, seerData, "占い師");
+		}
+		if(table1.getMediumCOList().size() > 0) {
+			data = fil1.combineData(data, mediumData, "霊能者");
+		}
+		if(table1.getBodyguardCOList().size() > 0) {
+			data = fil1.combineData(data, bodyguardData, "狩人");
+		}
+		
 		if(fil1.isBankruptcy(data)) {
 			System.err.println("この組み合わせは存在しません");
 		}

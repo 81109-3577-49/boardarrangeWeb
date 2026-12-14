@@ -1486,6 +1486,7 @@ final public class filtering {
 		if(table1.getIsContinue() == true) {
 			searchMaxRank = aliveRank;
 		}
+		//for(player p : deadOrderPlayers) { System.out.println(p.getName() + ":" + table1.deadRankPlayer(p)); }
 		//System.out.println(searchMaxRank + "::::");
 		int maxCount = table1.sameRankSelect(WerewolfMaxRank, Role.werewolf, data);
 		//System.out.println(WerewolfMaxRank + "," + aliveRank + "," + maxCount);
@@ -1550,12 +1551,14 @@ final public class filtering {
 				if(callRoleNum(Role.foxspirit) > 0) {
 					for(player pl : players) {
 						InsertData(data, pl, Role.foxspirit, "×", deadOrder.get(pl) >= i);
+						//if(i == 11 && deadOrder.get(pl) >= i) { System.out.println(pl.getName()); }
 					}
 				}
 			}
+			//System.out.println(aliveNum + " : " + (2 * werewolfDisition + 1) + " : " + i);
 			data = filterNonVillagersCandidate(data, i);
 		}
-		
+		//printtab(data, 1);
 		return data;
 	}
 	
@@ -2927,7 +2930,8 @@ final public class filtering {
 		return data;
 	}
 	
-	private void printtab(createTable tab, String[][] data, int i) {
+	private void printtab(String[][] data, int i) {
+		createTable tab = new createTable(players, table1.getRoleCom());
 		System.out.println("--------" + i + "--------");
 		tab.printTable(data);
 	}
@@ -2946,19 +2950,19 @@ final public class filtering {
 	final String[][] totalPrimarySort(String[][] data) {
 		createTable tab = new createTable(players, table1.getRoleCom());
 		String[][] tmp = tab.initData();
-		//printtab(tab, data, 0);
+		//printtab(data, 0);
 		do {
 			tmp = copyData(data);
 			if(seerCOs_.size() == 0 && castNum.get(Role.seer) > 0) {
 				data = more2Victims(data);
 			}
-			printtab(tab, data, 1);
+			//printtab(data, 1);
 			data = declaredAddSort(data);
-			printtab(tab, data, 2);
+			//printtab(data, 2);
 			data = dataDisitionSort(data, true);
-			//printtab(tab, data, 3);
+			//printtab(data, 3);
 			data = remFoxspiritDeadImmoralistAlive(data);
-			//printtab(tab, data, 4);
+			//printtab(data, 4);
 			data = leaveRoleDisition(data);
 			data = disitionWerewolfAtLeast(data);
 			data = noVictim(data);
