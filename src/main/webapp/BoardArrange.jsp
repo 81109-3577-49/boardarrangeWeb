@@ -135,6 +135,7 @@ String[][] solveData(String input, boolean notOver) {
 }
 
 void loadState(BoardSession s) {
+	autoDay = false;
 	isStart = s.isStart; err = s.err; nowDay = s.nowDay; maxDay = s.maxDay;
 	roleNum = s.roleNum; castNum = s.castNum; players = s.players; filter = s.filter;
 	notfilter = s.notfilter; notfilterprint = s.notfilterprint; lackId = s.lackId;
@@ -166,7 +167,7 @@ int[] statsOverride = null;
 String viewsHtml(List<LinkResult.View> views) {
 	StringBuilder rows = new StringBuilder();
 	StringBuilder body = new StringBuilder();
-	String[] roles = {"占い師", "霊能者", "狩人"};
+	String[] roles = {"占い師", "霊能者", "狩人", "埋毒者"};
 	int uid = 0;
 	hideStats = true;
 	for(String role : roles) {
@@ -202,6 +203,14 @@ String viewsHtml(List<LinkResult.View> views) {
 	}
 	hideStats = false;
 	return "<div class='view-rows' style='display:none;'>" + rows + "</div><div id='view-bodies'>" + body + "</div>";
+}
+
+boolean autoDay = false;
+
+boolean isInfoDay(int i, int d) {
+	if(COs[i].equals("占い師") || COs[i].equals("狩人")) { return d == maxDay; }
+	if(COs[i].equals("霊能者")) { return d >= 1 && d == maxDay - 1; }
+	return false;
 }
 
 %>
@@ -762,17 +771,22 @@ void updateInfomation() {
 			for(int d = 0; d < 21; d++) {
 				String tarStr = request.getParameter("target_" + i + "_" + d);
 				if(tarStr != null) {
-					if(tarStr.equals("none")) {
-						targets[i][d] = -1;
+					int nv = tarStr.equals("none") ? -1 : Integer.parseInt(tarStr);
+					if(nv != -1 && !targets[i][d].equals(nv) && isInfoDay(i, d)) {
+						autoDay = true;
 					}
-					else {
-						targets[i][d] = Integer.parseInt(tarStr);
-					}
+					targets[i][d] = nv;
 				}
 				String resStr = request.getParameter("result_" + i + "_" + d);
+				if(resStr != null && !resStr.equals("") && !resStr.equals(results[i][d]) && isInfoDay(i, d)) {
+					autoDay = true;
+				}
 				results[i][d] = resStr;
 			}
 		}
+	}
+	if(autoDay && isNight) {
+		isNight = false;
 	}
 }
 %>
@@ -1202,10 +1216,10 @@ public String getTime() {
 	String timeSelect = "<select name='time' id='time' style='height:25px; width:28px;' onchange='this.form.submit()'>";
 	for(int i = 0; i < timeStr.length; i++) {
 		String add = "";
-		if(timeStr[i].equals(request.getParameter(id)) && !command("リセット") && !command("読み込み") && !command("状態変更")) {
+		if(timeStr[i].equals(request.getParameter(id)) && !command("リセット") && !command("読み込み") && !command("状態変更") && !autoDay) {
 			add = " selected";
 		}
-		if(command("読み込み") || command("状態変更")) {
+		if(command("読み込み") || command("状態変更") || autoDay) {
 			if(isNight && i == 1) {
 				add = " selected";
 			}
@@ -1290,8 +1304,11 @@ public String getResult(int i) {
 
 public String getLabelResult() {
 	String str = "";
+	String bg = isNight
+		? "background-color: #2f3b66; color: #ffffff;"
+		: "background-color: #fff3c4;";
 	for(int d = 1; d <= nowDay; d++) {
-		str += "<th colspan='2' style='width:98px; font-size:12px;'>" + d + "日目</th>";
+		str += "<th colspan='2' style='width:98px; font-size:12px; " + bg + "'>" + d + "日目</th>";
 	}
 	return str;
 }
@@ -2625,6 +2642,7 @@ String getArrangeHtml(String title, String[][] data) {
 		+ "</span>　最大生存人狼数:<span style='font-size: 14px; font-weight: 539;'> " + st[1] + "</span>　最大生存妖狐数:<span style='font-size: 14px; font-weight: 539;'> " + st[2]   
 		+ "</span>　生存確定人外数:<span style='font-size: 14px; font-weight: 539;'> " + st[3] + "</span>"
 		+ over + "</span>";
+	str += "";
 	
 	String filterContent = "";
 	for(int i = 0; i < castNum; i++) {
@@ -3088,7 +3106,7 @@ String errors() {
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>人狼盤面整理ボード</title>
+<title>配役設定</title>
 <style>
   body {
     font-family: sans-serif;
@@ -3254,6 +3272,11 @@ body { margin: 6px 10px; }
 .view-btn.off, .view-btn.off:disabled { border-color: #cccccc; }
 .view-btn.hid { border-color: var(--rc); }
 .view-btn.hid.active { border-bottom: 3px solid var(--rc); }
+.opt-text.ic::after { content: "決着済みを含む"; }
+.opt-chk:checked + .opt-text.ic::after { content: "続行中"; }
+.opt-text.to::before { content: "乗っ取り"; }
+.opt-text.to::after { content: " 考慮する"; font-size: 11px; }
+.opt-chk:checked + .opt-text.to::after { content: " 考慮しない"; }
 </style>
 </head>
 <body>
@@ -3398,7 +3421,8 @@ out.println("　[ <span style='font-size: 15px; font-weight: 441;'>" + countExpe
   <label class="opt-btn"><input type="checkbox" class="opt-chk" name="sa" <% if(selfAttack){ %>checked<% } %>><span class="opt-text ao">自噛み</span></label>
   <label class="opt-btn"><input type="checkbox" class="opt-chk" name="na" <% if(noAttack){ %>checked<% } %>><span class="opt-text ao">噛み放棄</span></label>
   <label class="opt-btn"><input type="checkbox" class="opt-chk" name="lk" <% if(lack){ %>checked<% } %>><span class="opt-text ao">欠け</span></label>
-  <label class="opt-btn"><input type="checkbox" class="opt-chk" name="no" <% if(notOver){ %>checked<% } %>><span class="opt-text">乗っ取りを考慮しない</span></label>
+  <label class="opt-btn"><input type="checkbox" class="opt-chk" name="no" <% if(notOver){ %>checked<% } %>><span class="opt-text to"></span></label>
+  <label class="opt-btn"><input type="checkbox" class="opt-chk" name="ic" <% if(isContinue){ %>checked<% } %>><span class="opt-text ic"></span></label>
   <span class="opt-group">潜伏除外役職 :
     <label class="opt-btn"><input type="checkbox" class="opt-chk" name="outHide" value="占い師" <% if(isOutHide("占い師")){ %>checked<% } %>><span class="opt-text">占い師</span></label>
     <label class="opt-btn"><input type="checkbox" class="opt-chk" name="outHide" value="霊能者" <% if(isOutHide("霊能者")){ %>checked<% } %>><span class="opt-text">霊能者</span></label>
