@@ -30,6 +30,17 @@
     	form.appendChild(hidden);
     	form.submit();
     }
+    function loadSample0() {
+    	const text = document.getElementById("sampleinput0").textContent;
+    	document.getElementById("hiddenText").value = text;
+    	const form = document.getElementById("myForm");
+    	const hidden = document.createElement("input");
+    	hidden.type = "hidden";
+    	hidden.name = "button";
+    	hidden.value = "読み込み";
+    	form.appendChild(hidden);
+    	form.submit();
+    }
     
     document.getElementById("fileInput").addEventListener("change", function(event) {
         const file = event.target.files[0];

@@ -298,6 +298,7 @@ if(!command("配役検索") && !command("読み込み")) {
 	//* 結果情報
 	updateInfomation();
 }
+
 if(isStart) {
 	lack = true;
 	isStart = false;
@@ -680,6 +681,7 @@ void updateStates() {
 	}
 	//* 状態日数
 	maxDay = 1;
+	//System.out.println(maxPlayerNum + "pl");
 	for(int i = 0; i < maxPlayerNum; i++) {
 		String statedayStr = request.getParameter("stateday_" + i);
 		if(statedayStr != null) {
@@ -898,7 +900,6 @@ boolean isOutHide(String role) {
 <%!
 String changeSelect() {
 	int befVictim = 0, befExpelled = 0, nowVictim = 0, nowExpelled = 0;
-	
 	for(String s : statesBefore) {
 		if(s.equals("犠牲")) {
 			befVictim++;
@@ -916,7 +917,7 @@ String changeSelect() {
 		}
 	}
 	String sta = "";
-	int changeId = -1, expelledMaxday = 0, victimMaxday = 0;
+	int changeId = -1, expelledMaxday = 0, victimMaxday = 0, changeCount = 0;
 	for(int s = 0; s < states.length; s++) {
 		if(statesBefore[s].equals("追放")) {
 			if(expelledMaxday < statedays[s]) {
@@ -930,22 +931,28 @@ String changeSelect() {
 		}
 		if(!statesBefore[s].equals("犠牲") && states[s].equals("犠牲")) {
 			changeId = s;
+			changeCount++;
 			sta = "犠牲";
 		}
 		else if(!statesBefore[s].equals("追放") && states[s].equals("追放")) {
 			changeId = s;
+			changeCount++;
 			sta = "追放";
 		}
 		else if(!statesBefore[s].equals("毒殺") && states[s].equals("毒殺")) {
 			changeId = s;
+			changeCount++;
 			sta = "毒殺";
 		}
 		else if(!statesBefore[s].equals("後追い") && states[s].equals("後追い")) {
 			changeId = s;
+			changeCount++;
 			sta = "後追い";
 		}
 	}
-	//System.out.println(changeId + " : changeId, " + sta);
+	//for(int r = 0; r < 21; r++) { System.out.print(r + ":" + statedays[r] + states[r] + ", "); } System.out.println();
+
+	//System.out.println(changeId + " : changeId, " + sta + ", changeCount: " + changeCount);
 	if(changeId != -1) {
 		if(maxDay - 2 == victimMaxday && (sta.equals("毒殺") || sta.equals("後追い"))) {
 			if(statedays[changeId] > 1) {
@@ -961,9 +968,9 @@ String changeSelect() {
 				}
 			}
 		}
+		//for(int r = 0; r < 21; r++) { System.out.print(r + ":" + statedays[r] + states[r] + ", "); } System.out.println();
 		//System.out.println(maxDay + ", " + expelledMaxday + ", " + victimMaxday);
-		if(maxDay - 3 == expelledMaxday && sta.equals("追放")) {
-			
+		if(maxDay - 3 == expelledMaxday && sta.equals("追放") && changeCount <= 1) {
 			if(statedays[changeId] > 1) {
 				statedays[changeId] -= 1;
 				if(maxDay > 1) {
@@ -978,6 +985,8 @@ String changeSelect() {
 			}
 		}
 	}
+	//for(int r = 0; r < 21; r++) { System.out.print(r + ":" + statedays[r] + states[r] + ", "); } System.out.println();
+
 	//System.out.println("nowVictim : " + nowVictim + ", befVictim : " + befVictim);
 	//System.out.println("nowExpelled : " + nowExpelled + ", befExpelled : " + befExpelled);
 	for(int i = 0; i < states.length; i++) {
@@ -1153,6 +1162,7 @@ public String getStateSelect(String id, boolean isLack, int wid) {
 	
 	String stateSelect = "";
 	String value = "none";
+	//System.out.println(statesStr.length + ":::");
 	for(int i = 0; i < statesStr.length; i++) {
 		if(!statesStr[i].equals("犠牲") && isLack) {
 			continue;
@@ -1720,6 +1730,7 @@ void readInput(boolean ch) {
 	List<Integer> suicidest = new ArrayList<>();
 	int expDay = 1;
 	int vicDay = 1;
+	lack = false;
 	
 	for(String line : lines) {
 		try {
@@ -1991,7 +2002,8 @@ void readInput(boolean ch) {
 			e.printStackTrace();
 	 	 }
 	 err = hasError;
-	}
+	}//for(int r = 0; r < 21; r++) { System.out.print(r + ":" + statedays[r] + states[r] + ", "); } System.out.println();
+	
 }
 %>
 
@@ -2379,6 +2391,7 @@ String downloadSampleInput() {
 	text += "role=[villager:1,seer:1,medium:1,bodyguard:1,freemason:2,toxic:1,werewolf:3,fanatic:1,foxspirit:1,immoralist:1];\n";
 	text += "player=[1.狩人さん:1,2.共有者2さん:2,3.狂信者さん:3,4.妖狐さん:4,5.人狼1さん:5,6.村人さん:6,7.背徳者さん:7,8.人狼3さん:8,9.埋毒者さん:9,10.共有者1さん:10,11.人狼2さん:11,12.霊能者さん:12,13.占い師さん:13];\n\n";
 	text += "lackPlayer=13;\n";
+	text += "isContinue=false;\n";
 	text += "outLackRole=[foxspirit,werewolf,toxic];\n";
 	text += "victim=[{8,9},{1},{},{7}];\n";
 	text += "expelled=[5,12,6,3,11];\n";
@@ -2389,6 +2402,20 @@ String downloadSampleInput() {
 	text += "mediumCO=[5,{},1];\n";
 	text += "bodyguardCO=[7,{2,1,4},3];\n";
 	text += "freemasonCO=[2,10];\n";
+	return text;
+}
+
+String downloadSampleInput0() {
+	String text = "idBase=1;\n";
+	text += "role=[villager:3,seer:1,medium:1,bodyguard:1,werewolf:2,fanatic:1];\n";
+	text += "player=[1.人狼1さん:1,2.占い師さん:2,3.村人1さん:3,4.村人3さん:4,5.狂信者さん:5,6.人狼2さん:6,7.狩人さん:7,8.霊能者さん:8,9.村人2さん:9];\n\n";
+	text += "selfAttack=true;\n";
+	text += "victim=[{3},{7}];\n";
+	text += "expelled=[6,9];\n";
+	text += "seerCO=[1,{5:false,7:false,4:true},1];\n";
+	text += "seerCO=[2,{8:false,4:false,5:false},1];\n";
+	text += "seerCO=[6,{2:false},1];\n";
+	text += "mediumCO=[8,{true,false},1];\n";
 	return text;
 }
 
@@ -3238,7 +3265,8 @@ out.println("　[ <span style='font-size: 15px; font-weight: 441;'>" + countExpe
 
 <div class="controls">
   <div><input type="text" style="font-size:14px; width:77px; height:21px;" name="searchcast"> <button name="button" value="配役検索">配役検索</button> 
-  <button name="button" value="配役設定">配役設定</button>　　　　　　　　<button type="button" onclick="loadSample()">入力例を読み込み</button> </div>
+  <button name="button" value="配役設定">配役設定</button>　<button type="button" onclick="loadSample0()">入力例1 読み込み</button> 
+  <button type="button" onclick="loadSample()">入力例2 読み込み</button> </div>
   <br>
   <input type="file" id="fileInput" accept=".txt"><input type="submit" name="button" value="読み込み">
   <input type="hidden" name="fileContent" id="hiddenText">
@@ -3246,6 +3274,7 @@ out.println("　[ <span style='font-size: 15px; font-weight: 441;'>" + countExpe
   <br>
   <div id="hiddenText2" style="display: none;"><%= downloadInput()  %></div>
   <div id="sampleinput" style="display: none;"><%= downloadSampleInput()  %></div>
+  <div id="sampleinput0" style="display: none;"><%= downloadSampleInput0()  %></div>
 </div>
 
 <div class="bottom-options">
@@ -3459,12 +3488,11 @@ for(int r = 0; r < 10; r++) {
 	<td style="width: 70px; height: 21px; font-size: 12px; font-weight: 539;">欠け</td>
 	<td style="width: 343px; font-size: 11px; text-align: left;">　配役のうち1役職が初日の生存者に配られない設定.</td>
 	</tr>
-	<%-- 
+	
 	<tr>
 	<td style="width: 70px; height: 21px; font-size: 12px; font-weight: 539;">続行中か</td>
 	<td style="width: 539px; font-size: 11px; text-align: left;">　ゲームに決着がついてないかどうか.　(オフの場合は決着がついている可能性がある. )</td>
 	</tr>
-	 --%>
 	<tr>
 	<td style="width: 91px; height: 21px; font-size: 12px; font-weight: 539;">潜伏除外役職</td>
 	<td style="width: 539px; font-size: 11px; text-align: left;">　欠けありのみ有効.　初日にその役職のCOが誰からもなかった場合, その役職は欠けていると判定する. </td>
